@@ -9,3 +9,7 @@ node_modules/
 dist/
 .env.local
 .env.*.local
+*.key
+*.pem
+*.crt
+.mkcert/

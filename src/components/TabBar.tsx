@@ -42,7 +42,7 @@ export function TabBar() {
       <NavLink to="/telescope-tile" aria-disabled={busy} onClick={(event) => { if (busy) event.preventDefault() }}>Плитка</NavLink>
       {isAuthenticated ? (
         <button className="nav-link" title={username} onClick={logout} disabled={busy}>Выход</button>
-      ) : (
+      ) : import.meta.env.MODE === 'pages' ? <Nav.Link as="span" disabled>Вход</Nav.Link> : (
         <NavLink to="/login" aria-disabled={busy} onClick={(event) => { if (busy) event.preventDefault() }}>Вход</NavLink>
       )}
     </Navbar>

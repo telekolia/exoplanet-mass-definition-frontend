@@ -36,7 +36,9 @@ export default function App() {
         <Route path="/telescope-tile" element={<TilePage />} />
         <Route path="/telescope-feed" element={<FeedPage />} />
         <Route path="/telescope-draft" element={<DraftPage />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={import.meta.env.MODE === 'pages'
+          ? <Navigate to="/telescope-tile" replace />
+          : <LoginPage />} />
         <Route path="*" element={<Navigate to="/telescope-tile" replace />} />
       </Routes>
       <TabBar />

@@ -33,17 +33,13 @@ function guestFallback(error: unknown, token: string, signal: AbortSignal) {
 }
 
 export async function getTelescopes(range: LatitudeRange, token: string, signal: AbortSignal) {
+  if (import.meta.env.MODE === 'pages') return mockTelescopes(range)
   try {
     const { data } = await api.telescopes.telescopesList(range, { signal })
     return { items: data.map(telescopeData), mock: false }
   } catch (error) {
     if (!guestFallback(error, token, signal)) throw error
-    return {
-      items: TELESCOPES_MOCK.filter(
-        ({ latitude }) => latitude >= range.min && latitude <= range.max,
-      ).map((item) => ({ ...item, is_creator: false, is_liked: 0 })),
-      mock: true,
-    }
+    return mockTelescopes(range)
   }
 }
 
@@ -53,6 +49,7 @@ export async function getFeedItem(
   token: string,
   signal: AbortSignal,
 ) {
+  if (import.meta.env.MODE === 'pages') return mockFeedItem(id, next)
   try {
     const { data } = await api.telescopes.feedList(id === null ? {} : { id, next }, { signal })
     return { item: telescopeData(data), mock: false }
@@ -60,11 +57,24 @@ export async function getFeedItem(
     if (axios.isAxiosError(error) && error.response?.status === 404)
       return { item: null, mock: false }
     if (!guestFallback(error, token, signal)) throw error
-    const index = id === null ? 0 : TELESCOPES_MOCK.findIndex((item) => item.id === id)
-    const item =
-      index < 0 ? null : TELESCOPES_MOCK[next ? (index + 1) % TELESCOPES_MOCK.length : index]
-    return { item: item ? { ...item, is_creator: false, is_liked: 0 } : null, mock: true }
+    return mockFeedItem(id, next)
   }
+}
+
+function mockTelescopes(range: LatitudeRange) {
+  return {
+    items: TELESCOPES_MOCK.filter(
+      ({ latitude }) => latitude >= range.min && latitude <= range.max,
+    ).map((item) => ({ ...item, is_creator: false, is_liked: 0 })),
+    mock: true,
+  }
+}
+
+function mockFeedItem(id: number | null, next: boolean) {
+  const index = id === null ? 0 : TELESCOPES_MOCK.findIndex((item) => item.id === id)
+  const item =
+    index < 0 ? null : TELESCOPES_MOCK[next ? (index + 1) % TELESCOPES_MOCK.length : index]
+  return { item: item ? { ...item, is_creator: false, is_liked: 0 } : null, mock: true }
 }
 
 export async function getDraft(signal: AbortSignal) {

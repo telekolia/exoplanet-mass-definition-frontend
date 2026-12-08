@@ -25,7 +25,7 @@ export function TilePage() {
       <h2>Каталог телескопов</h2>
       <LatitudeFilter range={range} disabled={busy} onChange={(value) => dispatch(setRange(value))} onApply={() => dispatch(applyRange())} />
       <h2>Результаты поиска:</h2>
-      {listMock && <Alert variant="secondary">Сервис недоступен. Показан демонстрационный каталог.</Alert>}
+      {listMock && <Alert variant="secondary">Показан демонстрационный каталог.</Alert>}
       {actionError && <Alert variant="danger">{actionError}</Alert>}
       {listError ? (
         <Alert variant="danger">

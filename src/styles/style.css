@@ -28,7 +28,7 @@ body {
 
 .app {
   position: relative;
-  width: min(411px, 100%);
+  width: min(1200px, 100%);
   margin: 0 auto;
   min-height: 100dvh;
   display: flex;
@@ -65,6 +65,8 @@ body {
     padding: 20px 10px;
     width: 100%;
     flex-shrink: 0;
+    flex-wrap: nowrap;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
 }
 
 .bottom-nav a,
@@ -162,4 +164,16 @@ button:disabled {
 
 .app > .tile-main {
     justify-content: flex-start;
+}
+
+@media (max-width: 360px) {
+    .bottom-nav {
+        gap: 4px;
+        padding-inline: 6px;
+    }
+
+    .bottom-nav a,
+    .bottom-nav .nav-link {
+        font-size: 0.8rem;
+    }
 }

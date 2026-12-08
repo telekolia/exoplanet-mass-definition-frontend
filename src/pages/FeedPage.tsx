@@ -35,7 +35,7 @@ export function FeedPage() {
         </Alert>
       ) : feed ? (
         <>
-          {feedMock && <div className="feed-notice" role="status">Сервис недоступен. Демонстрационная лента.</div>}
+          {feedMock && <div className="feed-notice" role="status">Демонстрационная лента.</div>}
           {actionError && <Alert className="feed-error" variant="danger">{actionError}</Alert>}
           <FeedCard key={feed.id} telescope={feed} disabled={busy}
             canLike={isAuthenticated && !feedMock}

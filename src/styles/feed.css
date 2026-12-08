@@ -48,9 +48,12 @@
 .feed-card {
     position: relative;
     width: 100%;
+    max-width: 600px;
     height: 100%;
     overflow: hidden;
 }
+
+
 
 .feed-card__video {
     position: absolute;
@@ -171,4 +174,60 @@
 .feed-card__actions__next img {
     width: 42px;
     height: 21px;
+}
+
+@media (max-width: 360px), (max-height: 650px) {
+    .feed-card__overlay {
+        padding: 12px;
+    }
+
+    .feed-card__info {
+        min-width: 0;
+        max-width: calc(100% - 68px);
+    }
+
+    .feed-card__title {
+        font-size: 1.125rem;
+        overflow-wrap: anywhere;
+    }
+
+    .feed-card__actions {
+        gap: 8px;
+    }
+
+    .feed-card__actions div {
+        gap: 4px;
+    }
+
+    .feed-card__actions__box {
+        width: 56px;
+        height: 44px;
+    }
+
+    .feed-card__actions__box img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .feed-card__actions__next {
+        width: 56px;
+        height: 44px;
+    }
+
+    .feed-card__actions__likes-amount {
+        font-size: 1.5rem;
+        line-height: 1.5rem;
+    }
+}
+
+@media (max-height: 500px) and (min-width: 500px) {
+    .feed-card__actions {
+        display: grid;
+        grid-template-columns: repeat(2, 56px);
+        align-items: end;
+    }
+
+    .feed-card__info {
+        max-width: calc(100% - 132px);
+    }
 }
