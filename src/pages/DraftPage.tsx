@@ -13,8 +13,6 @@ import {
 } from '../slices/draftSlice'
 import { clearActionError, deleteTelescope } from '../slices/telescopesSlice'
 import { selectBusy } from '../store'
-import defaultImage from '../assets/telescope.png'
-import defaultVideo from '../assets/default-video.mp4'
 import '../styles/draft.css'
 
 export function DraftPage() {
@@ -107,31 +105,6 @@ export function DraftPage() {
         <h2>{item ? 'Публикация черновика' : 'Создание'}</h2>
         {error && <Alert variant="danger">{error}</Alert>}
         {actionError && <Alert variant="danger">{actionError}</Alert>}
-        <h3>Предпросмотр медиа</h3>
-        <div className="input-container">
-          <img
-            className="preview__content"
-            src={imagePreview || item?.image_url || defaultImage}
-            alt={title || 'Изображение по умолчанию'}
-            onError={({ currentTarget }) => {
-              if (currentTarget.getAttribute('src') !== defaultImage)
-                currentTarget.src = defaultImage
-            }}
-          />
-          <video
-            className="preview__content"
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            src={videoPreview || item?.video_url || defaultVideo}
-            onError={({ currentTarget }) => {
-              if (currentTarget.getAttribute('src') !== defaultVideo)
-                currentTarget.src = defaultVideo
-            }}
-          />
-        </div>
         <h3>Заголовки</h3>
         <div className="input-container">
           <label htmlFor="draft-title">Название</label>
@@ -167,6 +140,13 @@ export function DraftPage() {
             <h3>Загрузка медиа</h3>
             <div className="input-container">
               <label htmlFor="draft-image">Изображение</label>
+              {imagePreview && (
+                <img
+                  className="preview__content"
+                  src={imagePreview}
+                  alt={title || 'Изображение'}
+                />
+              )}
               <Form.Control
                 id="draft-image"
                 type="file"
@@ -178,6 +158,17 @@ export function DraftPage() {
                 }
               />
               <label htmlFor="draft-video">Видео</label>
+              {videoPreview && (
+                <video
+                  className="preview__content"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  src={videoPreview}
+                />
+              )}
               <Form.Control
                 id="draft-video"
                 type="file"
@@ -193,6 +184,23 @@ export function DraftPage() {
         )}
         {item && (
           <>
+            <h3>Сохранённые медиа</h3>
+            <div className="input-container">
+              <img
+                className="preview__content"
+                src={item.image_url}
+                alt={title || 'Изображение'}
+              />
+              <video
+                className="preview__content"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                src={item.video_url}
+              />
+            </div>
             <h3>Поля по теме</h3>
             <div className="input-container">
               <label htmlFor="draft-latitude">Широта</label>
